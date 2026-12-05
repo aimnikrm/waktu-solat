@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Waktu Solat Malaysia (JAKIM) Explorer</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header class="hero-header">
+      <span class="api-tag">Official JAKIM Data • Waktu Solat API</span>
+      <h1>Waktu Solat Malaysia</h1>
+      <p>Search prayer time zones across Malaysia, view today's schedule, and save your favorite locations.</p>
+    </header>
+
+    <!-- Live Prayer Times Banner for Selected Zone -->
+    <section id="prayer-banner" class="prayer-banner">
+      <div class="prayer-banner-top">
+        <div>
+          <span class="zone-pill" id="selected-zone-code">KDH02</span>
+          <h2 id="selected-zone-name">Loading today's prayer times...</h2>
+        </div>
+        <div class="date-info">
+          <div id="today-gregorian"></div>
+          <small id="today-hijri"></small>
+        </div>
+      </div>
+
+      <div id="prayer-times-grid" class="prayer-times-grid">
+        <!-- Populated dynamically by render() -->
+      </div>
+    </section>
+
+    <!-- Search Controls -->
+    <div class="controls-card">
+      <input
+        type="text"
+        id="search-input"
+        placeholder="Search state, district, or zone code (e.g., Kedah, Temerloh, WLY01)..."
+        autocomplete="off"
+      >
+      <button id="search-btn">Search</button>
+      <button id="reset-btn" class="btn-secondary">Show All</button>
+    </div>
+
+    <!-- User Feedback Message -->
+    <div id="status-msg" class="status-msg"></div>
+
+    <!-- Dual-Column Dashboard -->
+    <main class="dashboard-grid">
+      <!-- Available Zones Column -->
+      <section class="panel">
+        <div class="panel-header">
+          <h2>Malaysia Prayer Zones</h2>
+          <span class="badge" id="results-count">0 zones</span>
+        </div>
+        <div id="results-grid" class="cards-container"></div>
+      </section>
+
+      <!-- Favorites Column -->
+      <section class="panel">
+        <div class="panel-header">
+          <h2>My Favorite Zones</h2>
+          <span class="badge badge-accent" id="fav-counter">0 saved</span>
+        </div>
+        <div id="favs-list" class="cards-container"></div>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
