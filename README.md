@@ -1,5 +1,8 @@
 # Waktu Solat Malaysia (JAKIM) Explorer
 
+## Preview
+![Waktu Solat Malaysia Preview](preview.png)
+
 A simple web dashboard to search Malaysian prayer time zones, view today's live JAKIM prayer schedule, and save favorite zones locally in the browser.
 
 ## Features
